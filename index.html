@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барбершоп «Кыраан», Бишкек, Турусбекова 82</title>
+<meta name="description" content="Мужские и детские стрижки, борода. Бишкек, ул. Турусбекова, 82. Запись через WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1c1e1d;
+    --bg-2: #232624;
+    --green: #22362d;
+    --green-2: #2c4639;
+    --brass: #c09a55;
+    --brass-dark: #9b7a3e;
+    --text: #ebe5d8;
+    --muted: #a7a596;
+    --line: #3a3d39;
+    --stub: #e8c36a;
+    --head: "Alegreya SC", "Georgia", "Times New Roman", serif;
+    --body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.5 var(--body);
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Заглушки: видно сразу, что нужно заменить */
+  .stub {
+    color: var(--stub);
+    border-bottom: 1px dashed var(--stub);
+    white-space: nowrap;
+  }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block;
+    font: 700 17px/1 var(--body);
+    text-decoration: none;
+    text-align: center;
+    background: var(--brass);
+    color: #1a1a17;
+    border: 0;
+    border-radius: 3px;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn:hover { background: #d3ad67; }
+  .btn:focus-visible, a:focus-visible, input:focus-visible + span, .field input:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+  }
+
+  /* Шапка */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(28, 30, 29, .96);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font: 800 22px/1 var(--head); letter-spacing: .04em; text-decoration: none; color: var(--brass); }
+  .top .btn { padding: 11px 16px; font-size: 15px; }
+
+  /* Первый экран */
+  .hero { background: var(--green); border-bottom: 3px solid var(--brass-dark); }
+  .hero .wrap { padding-top: 44px; padding-bottom: 40px; }
+  .kicker { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0 0 10px; }
+  .hero h1 {
+    font: 800 clamp(64px, 21vw, 168px)/.86 var(--head);
+    margin: 0 0 20px;
+    letter-spacing: -.01em;
+  }
+  .hero h1 small { display: block; font-size: .3em; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  .hero-lead { font-size: 19px; max-width: 30em; margin: 0 0 26px; }
+  .hero-facts { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 6px; font-size: 16px; color: var(--muted); }
+  .hero-facts b { color: var(--text); font-weight: 700; }
+  .hero .btn { width: 100%; font-size: 19px; padding: 19px 24px; }
+
+  section { padding: 52px 0; scroll-margin-top: 60px; }
+  h2 {
+    font: 800 38px/1 var(--head);
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .sub { color: var(--muted); margin: 0 0 26px; }
+
+  /* Прайс: одна колонка с точками-заполнителями */
+  .price { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brass-dark); }
+  .price li { border-bottom: 1px solid var(--line); }
+  .price a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 14px;
+    padding: 18px 4px;
+    text-decoration: none;
+  }
+  .price a:hover .p-name { color: var(--brass); }
+  .p-name { font: 700 21px/1.2 var(--head); transition: color .15s; }
+  .p-cost { font-weight: 700; font-size: 18px; text-align: right; align-self: start; }
+  .p-note { color: var(--muted); font-size: 15px; }
+  .p-approx { color: var(--muted); font-size: 14px; text-align: right; white-space: nowrap; }
+  .price-foot { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+
+  /* Мастера */
+  .masters { background: var(--bg-2); }
+  .master {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .photo {
+    width: 96px; aspect-ratio: 3 / 4;
+    background: var(--green-2);
+    border: 1px dashed var(--stub);
+    display: grid; place-items: center;
+    text-align: center; font-size: 12px; color: var(--stub);
+    padding: 6px;
+  }
+  .master h3 { font: 700 24px/1.1 var(--head); margin: 0 0 6px; }
+  .master p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Адрес */
+  .place { display: grid; gap: 28px; }
+  .addr { font: 800 30px/1.1 var(--head); margin: 0 0 6px; }
+  .place p { margin: 0 0 16px; }
+  .link-line {
+    display: inline-block; color: var(--brass); font-weight: 700;
+    text-decoration: underline; text-underline-offset: 4px; padding: 6px 0;
+  }
+  .link-line:hover { color: #d9b878; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .hours th { text-align: left; font-weight: 400; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .hours td { text-align: right; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .h-title { font: 700 14px/1 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--brass); margin: 0 0 6px; }
+
+  /* Запись */
+  .book { background: var(--green); }
+  fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+  legend { font: 700 14px/1 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--brass); margin-bottom: 12px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: block;
+    border: 1px solid #4f6a5c;
+    background: var(--bg);
+    padding: 11px 14px;
+    border-radius: 3px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .chip span small { display: block; color: var(--muted); font-size: 13px; }
+  .chip:hover span { border-color: var(--brass); }
+  .chip input:checked + span { background: var(--brass); color: #1a1a17; border-color: var(--brass); }
+  .chip input:checked + span small { color: #3b3220; }
+  .chip input:disabled + span { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+  .chip:has(input:disabled):hover span { border-color: #4f6a5c; }
+  .svc-chips .chip { flex: 1 1 100%; }
+  #days, #times { display: grid; grid-template-columns: repeat(4, 1fr); }
+  #times .chip span { text-align: center; }
+  .svc-chips .chip span { display: flex; justify-content: space-between; gap: 10px; }
+  .field input {
+    width: 100%;
+    font: 18px/1.3 var(--body);
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid #4f6a5c;
+    border-radius: 3px;
+    padding: 14px;
+  }
+  .field input::placeholder { color: #7d8076; }
+  .summary {
+    background: var(--bg);
+    border-left: 3px solid var(--brass);
+    padding: 14px 16px;
+    margin: 0 0 18px;
+    font-size: 16px;
+    white-space: pre-line;
+  }
+  .error { color: #f0a98f; min-height: 1.5em; margin: 0 0 10px; font-size: 15px; }
+  .book .btn { width: 100%; font-size: 19px; padding: 19px 24px; }
+  .note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+
+  /* Контакты */
+  .contacts { padding: 40px 0 56px; }
+  .contacts ul { list-style: none; padding: 0; margin: 0; }
+  .contacts li { border-bottom: 1px solid var(--line); }
+  .contacts a, .contacts .row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 18px 0; text-decoration: none;
+  }
+  .contacts a:hover .c-val { color: var(--brass); }
+  .c-label { color: var(--muted); font-size: 15px; }
+  .c-val { font: 700 20px/1.2 var(--head); transition: color .15s; text-align: right; }
+  footer { color: #6f7268; font-size: 13px; padding: 0 0 30px; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { padding-top: 72px; padding-bottom: 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+    .hero h1 { grid-column: 1 / -1; }
+    .hero .btn { width: auto; }
+    .hero-facts { margin-bottom: 0; }
+    .hero-cta { text-align: right; }
+    h2 { font-size: 48px; }
+    .services .wrap, .book .wrap { max-width: 760px; }
+    .masters .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+    .master { grid-template-columns: 150px 1fr; gap: 26px; }
+    .photo { width: 150px; font-size: 14px; }
+    .place { grid-template-columns: 1.2fr 1fr; gap: 60px; }
+    .addr { font-size: 40px; }
+    .svc-chips .chip { flex: 1 1 calc(50% - 8px); }
+    #days { grid-template-columns: repeat(8, 1fr); }
+    #times { grid-template-columns: repeat(8, 1fr); }
+    .book .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Кыраан</a>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Барбершоп Кыраан">
+    <div class="wrap">
+      <h1><small>Барбершоп</small>Кыраан</h1>
+      <div>
+        <p class="hero-lead">Мужские и детские стрижки, оформление бороды. Записываетесь в WhatsApp, приходите к назначенному времени.</p>
+        <ul class="hero-facts">
+          <li><b>Стрижка</b> от <span class="stub">[цена]</span> сом</li>
+          <li><b>Бишкек</b>, ул. Турусбекова, 82</li>
+          <li><b>Открыто</b> <span class="stub">[часы работы]</span></li>
+        </ul>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#book">Записаться в WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>Прайс</h2>
+      <p class="sub">Нажмите на услугу, чтобы сразу перейти к записи.</p>
+      <ul class="price">
+        <li><a href="#book" data-service="Мужская стрижка">
+          <span class="p-name">Мужская стрижка</span>
+          <span class="p-cost"><span class="stub">[цена]</span> сом</span>
+          <span class="p-note">Машинка и ножницы, мытьё головы, укладка</span>
+          <span class="p-approx">ориентир ~800</span>
+        </a></li>
+        <li><a href="#book" data-service="Стрижка и борода">
+          <span class="p-name">Стрижка и борода</span>
+          <span class="p-cost"><span class="stub">[цена]</span> сом</span>
+          <span class="p-note">Стрижка плюс форма и контур бороды</span>
+          <span class="p-approx">ориентир ~1200</span>
+        </a></li>
+        <li><a href="#book" data-service="Борода">
+          <span class="p-name">Борода</span>
+          <span class="p-cost"><span class="stub">[цена]</span> сом</span>
+          <span class="p-note">Форма, контур, уход</span>
+          <span class="p-approx">ориентир ~500</span>
+        </a></li>
+        <li><a href="#book" data-service="Детская стрижка">
+          <span class="p-name">Детская стрижка</span>
+          <span class="p-cost"><span class="stub">[цена]</span> сом</span>
+          <span class="p-note">Для мальчиков <span class="stub">[до N лет]</span></span>
+          <span class="p-approx">ориентир ~600</span>
+        </a></li>
+      </ul>
+      <p class="price-foot">Ориентир: примерная цена по барбершопам Бишкека, только для демо. Перед запуском заменить на цены салона.</p>
+    </div>
+  </section>
+
+  <section class="masters" id="masters">
+    <div class="wrap">
+      <div>
+        <h2>Мастера</h2>
+        <p class="sub">Здесь будут карточки мастеров с фото и именами.</p>
+      </div>
+      <div class="master">
+        <div class="photo">[фото мастера]</div>
+        <div>
+          <h3><span class="stub">[имя мастера]</span></h3>
+          <p><span class="stub">[стаж, на чём специализируется]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="place">
+    <div class="wrap place">
+      <div>
+        <h2>Где мы</h2>
+        <p class="sub">Бишкек</p>
+        <p class="addr">ул. Турусбекова, 82</p>
+        <p><span class="stub">[ориентир: пересечение, вход, этаж]</span></p>
+        <a class="link-line" id="gis-link" href="https://2gis.kg/bishkek/search/%D0%A2%D1%83%D1%80%D1%83%D1%81%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%2082" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС</a>
+      </div>
+      <div>
+        <p class="h-title">Часы работы</p>
+        <table class="hours">
+          <tr><th scope="row">Пн–Пт</th><td><span class="stub">[часы]</span></td></tr>
+          <tr><th scope="row">Суббота</th><td><span class="stub">[часы]</span></td></tr>
+          <tr><th scope="row">Воскресенье</th><td><span class="stub">[часы]</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Запись</h2>
+      <p class="sub">Выберите услугу, день и время. Откроется WhatsApp с готовым сообщением, останется нажать «Отправить».</p>
+
+      <form id="book-form" novalidate>
+        <fieldset>
+          <legend>Услуга</legend>
+          <div class="chips svc-chips" id="svc"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>День</legend>
+          <div class="chips" id="days"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Время</legend>
+          <div class="chips" id="times"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="name">Ваше имя</label></legend>
+          <div class="field"><input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Как к вам обращаться"></div>
+        </fieldset>
+
+        <p class="summary" id="summary" hidden></p>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit">Записаться в WhatsApp</button>
+        <p class="note">Номер для записи: <span class="stub">[номер WhatsApp]</span>. Данные никуда не отправляются, кроме вашего WhatsApp. Мастер подтвердит время ответом.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <h2>Связь</h2>
+      <ul>
+        <li><a href="https://instagram.com/barbershop_kyraan" target="_blank" rel="noopener noreferrer">
+          <span class="c-label">Инстаграм</span><span class="c-val">@barbershop_kyraan</span>
+        </a></li>
+        <li><div class="row">
+          <span class="c-label">Телефон</span><span class="c-val stub">[телефон]</span>
+        </div></li>
+        <li><div class="row">
+          <span class="c-label">WhatsApp</span><span class="c-val stub">[номер WhatsApp]</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Барбершоп «Кыраан», Бишкек, ул. Турусбекова, 82</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Номер в международном формате без плюса и пробелов, например 996700123456.
+  // Пока пусто: wa.me откроет WhatsApp и попросит выбрать контакт вручную.
+  var WA_NUMBER = "";
+
+  // Часы работы не известны: слоты-заглушки с 10:00 до 20:30 каждые 30 минут.
+  var OPEN_HOUR = 10, LAST_SLOT_HOUR = 20;
+
+  var SERVICES = ["Мужская стрижка", "Стрижка и борода", "Борода", "Детская стрижка"];
+  var DAYS_AHEAD = 8;
+  var WEEKDAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+  var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+
+  var form = document.getElementById("book-form");
+  var svcBox = document.getElementById("svc");
+  var dayBox = document.getElementById("days");
+  var timeBox = document.getElementById("times");
+  var nameInput = document.getElementById("name");
+  var errorEl = document.getElementById("error");
+  var summaryEl = document.getElementById("summary");
+
+  // Чипы строятся через createElement и textContent, без innerHTML.
+  function makeChip(group, value, label, hint) {
+    var wrap = document.createElement("label");
+    wrap.className = "chip";
+    var input = document.createElement("input");
+    input.type = "radio";
+    input.name = group;
+    input.value = value;
+    var span = document.createElement("span");
+    var main = document.createElement("b");
+    main.textContent = label;
+    main.style.fontWeight = "400";
+    span.appendChild(main);
+    if (hint) {
+      var small = document.createElement("small");
+      small.textContent = hint;
+      span.appendChild(small);
+    }
+    wrap.appendChild(input);
+    wrap.appendChild(span);
+    return wrap;
+  }
+
+  SERVICES.forEach(function (s) {
+    svcBox.appendChild(makeChip("service", s, s, "[цена] сом"));
+  });
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  for (var i = 0; i < DAYS_AHEAD; i++) {
+    var d = new Date(today);
+    d.setDate(today.getDate() + i);
+    var label = i === 0 ? "Сегодня" : i === 1 ? "Завтра" : WEEKDAYS[d.getDay()].replace(/^./, function (c) { return c.toUpperCase(); });
+    var human = d.getDate() + " " + MONTHS[d.getMonth()];
+    var chip = makeChip("day", String(i), label, d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3));
+    chip.querySelector("input").dataset.human = human + ", " + WEEKDAYS[d.getDay()];
+    dayBox.appendChild(chip);
+  }
+
+  for (var h = OPEN_HOUR; h <= LAST_SLOT_HOUR; h++) {
+    ["00", "30"].forEach(function (m) {
+      var t = (h < 10 ? "0" : "") + h + ":" + m;
+      timeBox.appendChild(makeChip("time", t, t));
+    });
+  }
+
+  function checked(name) {
+    return form.querySelector('input[name="' + name + '"]:checked');
+  }
+
+  // На сегодня прошедшее время недоступно.
+  function refreshTimes() {
+    var day = checked("day");
+    var now = new Date();
+    var isToday = day && day.value === "0";
+    var minutesNow = now.getHours() * 60 + now.getMinutes() + 30;
+    timeBox.querySelectorAll("input").forEach(function (inp) {
+      var p = inp.value.split(":");
+      var past = isToday && (+p[0] * 60 + +p[1]) < minutesNow;
+      inp.disabled = past;
+      if (past && inp.checked) inp.checked = false;
+    });
+  }
+
+  function buildMessage() {
+    var s = checked("service"), d = checked("day"), t = checked("time");
+    var name = nameInput.value.trim().slice(0, 40);
+    return {
+      ok: s && d && t && name,
+      missing: !s ? "Выберите услугу." : !d ? "Выберите день." : !t ? "Выберите время." : !name ? "Напишите, как к вам обращаться." : "",
+      text: "Здравствуйте! Хочу записаться в барбершоп «Кыраан».\n" +
+            "Услуга: " + (s ? s.value : "") + "\n" +
+            "День: " + (d ? d.dataset.human : "") + "\n" +
+            "Время: " + (t ? t.value : "") + "\n" +
+            "Имя: " + name
+    };
+  }
+
+  function updateSummary() {
+    var m = buildMessage();
+    if (checked("service") || checked("day") || checked("time")) {
+      summaryEl.hidden = false;
+      summaryEl.textContent = m.text; // только textContent
+    }
+    if (m.ok) errorEl.textContent = "";
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "day") refreshTimes();
+    updateSummary();
+  });
+  nameInput.addEventListener("input", updateSummary);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = buildMessage();
+    if (!m.ok) {
+      errorEl.textContent = m.missing;
+      return;
+    }
+    errorEl.textContent = "";
+    var url = "https://wa.me/" + WA_NUMBER.replace(/\D/g, "") + "?text=" + encodeURIComponent(m.text);
+    window.location.href = url;
+  });
+
+  // Клик по строке прайса выбирает услугу в форме.
+  document.querySelectorAll("[data-service]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var v = a.getAttribute("data-service");
+      svcBox.querySelectorAll("input").forEach(function (inp) {
+        inp.checked = inp.value === v;
+      });
+      updateSummary();
+    });
+  });
+
+  refreshTimes();
+})();
+</script>
+</body>
+</html>
